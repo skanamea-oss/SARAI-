@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores Amarillas para Sarai</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Quicksand:wght@500;700&display=swap');
+
+        body {
+            background-color: #FFE4E1; /* Fondo rosa pastel */
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            color: #333;
+            text-align: center;
+            overflow-x: hidden; /* Evita barras de desplazamiento horizontales */
+        }
+
+        /* Estilos para los girasoles cayendo */
+        .girasol-cayendo {
+            position: fixed;
+            top: -10%;
+            font-size: 25px;
+            animation: caer linear infinite;
+            z-index: 0;
+            user-select: none;
+            pointer-events: none; /* Para que no interfieran al hacer clic */
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1; /* Mantiene el contenido por encima de los girasoles */
+        }
+
+        /* Pantallas divisoras */
+        .pantalla {
+            display: none; /* Ocultas por defecto */
+            min-height: 100vh;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .pantalla.activa {
+            display: flex;
+            opacity: 1;
+        }
+
+        h1, h2 {
+            font-family: 'Caveat', cursive;
+            color: #D81B60; /* Rosa más oscuro para los títulos */
+            font-size: 3rem;
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+
+        p {
+            font-size: 1.3rem;
+            line-height: 1.5;
+            color: #4E342E;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+
+        img {
+            max-width: 80%;
+            height: auto;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .btn {
+            background-color: white;
+            border: 2px solid #D81B60;
+            color: #D81B60;
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background-color: #D81B60;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .sobre-animado {
+            cursor: pointer;
+            animation: palpitar 2s infinite;
+            max-width: 60%;
+        }
+
+        @keyframes palpitar {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .carta-abierta {
+            background-color: #FFF9C4; /* Sigue amarillita para contrastar con el rosa */
+            border: 2px dashed #D81B60;
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: left;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .guirnalda {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="musica-fondo" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        
+        <div id="pantalla-1" class="pantalla activa">
+            <p>✨</p>
+            <h1>Para<br>Sarai</h1>
+            <img src="corazones.png" alt="Corazones">
+            <img src="snoopy_esperando.png" alt="Snoopy Esperando">
+            <button class="btn" onclick="siguientePantalla(2, true)">VER REGALO</button>
+        </div>
+
+        <div id="pantalla-2" class="pantalla">
+            <p>Aunque la distancia exista,<br>tus flores amarillas siempre llegarán.</p>
+            <img src="ramo_girasoles.png" alt="Flores Amarillas">
+            <button class="btn" onclick="siguientePantalla(3, false)">Siguiente</button>
+        </div>
+
+        <div id="pantalla-3" class="pantalla">
+            <p>Cada flor es un pequeño recordatorio de lo especial que eres para mí.<br>Y recuerdes que alguien está pensando en ti.</p>
+            <img src="snoopy_woodstock.png" alt="Snoopy y Woodstock">
+            <button class="btn" onclick="siguientePantalla(4, false)">Siguiente</button>
+        </div>
+
+        <div id="pantalla-4" class="pantalla">
+            <img src="snoopy_escribiendo.png" alt="Snoopy Nota">
+            <p>Tengo una sorpresa más para ti...</p>
+            <img src="sobre.png" alt="Sobre cerrado" class="sobre-animado" onclick="siguientePantalla(5, false)">
+            <p style="font-size: 0.9rem; font-style: italic; color: #888;">Da clic sobre la carta y descúbrelo</p>
+        </div>
+
+        <div id="pantalla-5" class="pantalla">
+            <div class="carta-abierta">
+                <div class="guirnalda">🎀 🌻 🎀 🌻 🎀</div>
+                <p><strong>De: Junior<br>Para: Sarai</strong></p>
+                <h2>Una carta</h2>
+                <p>Los momentos más bonitos no siempre son los más grandes. A veces son las risas, las conversaciones largas, los pequeños detalles o simplemente compartir tiempo juntos.</p>
+                <p>Cada recuerdo contigo se guarda como algo especial. Y espero que todavía nos queden muchísimos momentos más por vivir.</p>
+                <div style="text-align: center;">
+                    <img src="snoopy_manos.png" alt="Manos unidas">
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Función para cambiar de pantalla
+        function siguientePantalla(numeroPantalla, iniciarMusica) {
+            // Ocultar todas las pantallas
+            let pantallas = document.querySelectorAll('.pantalla');
+            pantallas.forEach(p => {
+                p.classList.remove('activa');
+            });
+
+            // Mostrar la nueva pantalla
+            let nuevaPantalla = document.getElementById('pantalla-' + numeroPantalla);
+            nuevaPantalla.classList.add('activa');
+            window.scrollTo(0, 0); // Regresar arriba de la página por si acaso
+
+            // Iniciar música solo en el primer clic
+            if (iniciarMusica) {
+                document.getElementById('musica-fondo').play();
+            }
+        }
+
+        // Función para crear girasoles cayendo
+        function crearGirasol() {
+            const girasol = document.createElement('div');
+            girasol.innerHTML = '🌻';
+            girasol.classList.add('girasol-cayendo');
+            
+            // Posición aleatoria horizontal
+            girasol.style.left = Math.random() * 100 + 'vw';
+            
+            // Velocidad aleatoria (entre 4 y 7 segundos en caer)
+            girasol.style.animationDuration = Math.random() * 3 + 4 + 's';
+            
+            // Tamaño ligeramente aleatorio
+            girasol.style.fontSize = (Math.random() * 15 + 15) + 'px';
+
+            document.body.appendChild(girasol);
+
+            // Eliminar el girasol cuando termine de caer para que no se sature la página
+            setTimeout(() => {
+                girasol.remove();
+            }, 7000);
+        }
+
+        // Crear un girasol nuevo cada 400 milisegundos
+        setInterval(crearGirasol, 400);
+    </script>
+</body>
+</html>
